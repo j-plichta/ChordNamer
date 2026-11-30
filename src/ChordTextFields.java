@@ -41,7 +41,7 @@ public class ChordTextFields extends JPanel{
         Components.notesQuestion2 = new JLabel("Enter note 2");
         Components.notesQuestion3 = new JLabel("Enter note 3");
         Components.notesQuestion4 = new JLabel("Enter note 4");
-        Components.runButton = new JButton("Give a chord name");
+        Components.runButton = new JButton("Name My Chord");
         Components.resultPanel = new JPanel();
         Components.ChordAnswer = new JLabel();
         Components.relativeChordAnswer = new JLabel();
@@ -82,8 +82,12 @@ public class ChordTextFields extends JPanel{
                 Components.ChordAnswer.setText("Please Fill Out All Fields");
                 return;
             }
+            if (logic.getChordName(chordNotes, bassNote).isEmpty()) {
+                Components.ChordAnswer.setText("Chord Type Not Supported, Try Again.");
+                return;
+            }
             Components.ChordAnswer.setText("Potential Chord: " + logic.getChordName(chordNotes, bassNote));
-            Components.relativeChordAnswer.setText("Potential Relative Chord: " + logic.getRelativeChordName(chordNotes, bassNote, key));
+            Components.relativeChordAnswer.setText("Relative to the Key: " + logic.getRelativeChordName(chordNotes, bassNote, key));
 
         });
         Components.resultPanel.add(Components.ChordAnswer);
