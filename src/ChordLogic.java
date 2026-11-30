@@ -535,12 +535,30 @@ public class ChordLogic {
         String minor = "m";
         String slash = "/";
         String major = "maj";
+
         int bassNumber = noteToNumber(bassNote);
-        //tries to put the root as all four chord notes to see if it'll
-        //line up into the given interval pattern. if so, set the chord name
-        //and check if the working root is also the bass note. if not,
-        //it is a slash chord.
+
+        //specific checks for major, minor, and dom 9 chords, since their
+        //roots will not be within the notes.
+
+        int[] bassIntervals = makeIntervalArray(chordNotes, bassNote);
+        if (Arrays.equals(bassIntervals, new int[]{2, 4, 7, 11})) {
+            return bassNote.toUpperCase(Locale.ROOT) + "maj9";
+        }
+        if (Arrays.equals(bassIntervals, new int[]{2, 3, 7, 10})) {
+            return bassNote.toUpperCase(Locale.ROOT) + "min9";
+        }
+        if (Arrays.equals(bassIntervals, new int[]{2, 4, 7, 10})) {
+            return bassNote.toUpperCase(Locale.ROOT) + "9";
+        }
+
+        /** tries to put the root as all four chord notes to see if it'll
+        line up into the given interval pattern. if so, set the chord name
+        and check if the working root is also the bass note. if not,
+        it is a slash chord. */
+
         for (String root : chordNotes) {
+
                 int[] intervals = makeIntervalArray(chordNotes, root);
 
                 if (Arrays.equals(intervals, new int[]{0, 4, 7, 10})) {
@@ -564,9 +582,9 @@ public class ChordLogic {
                     }
                 }
                 if (Arrays.equals(intervals, new int[]{2, 4, 7, 11})) {
-                    chordName = root.toUpperCase(Locale.ROOT) + major + "9";
+
                     if (noteToNumber(root) != bassNumber) {
-                        chordName += slash + bassNote.toUpperCase(Locale.ROOT);
+                        chordName = root.toUpperCase(Locale.ROOT) + major + "9";
                     }
                 }
             }
