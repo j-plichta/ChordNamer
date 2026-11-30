@@ -21,3 +21,5 @@ Using these options for notes: C, C#/Db, D, D#/Eb, E, F, F#/Gb, G, G#/Ab, A, A#/
 2. I will need to import libraries to create a usable GUI and potentially libraries for sounds.
 3. I don't really need to store data for now.
 4. I don't need to pull data from an external source.
+# Video Link:
+- https://www.youtube.com/watch?v=_FuLSg5V33A
