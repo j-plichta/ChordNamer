@@ -1,9 +1,12 @@
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
+import javax.swing.JButton;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Arrays;
 import javax.swing.SwingUtilities;
+
 /**
  * Creates a panel for the user to input the values
  * needed to generate the chord
@@ -14,21 +17,84 @@ import javax.swing.SwingUtilities;
  */
 
 public class ChordTextFields extends JPanel{
-    private String bassNote = "";
-    private int scaleDegree;
-    private String key = "";
 
-    public JTextField keyField = new JTextField(20);
-    keyField.addActionListener(e -> {
-        key = keyField.getText();
-    });
-    JLabel keyQuestion = new JLabel("What key are we in?");
-        String bassInput = IO.readln("What note is the bass player playing?\n");
-        String notesInput = IO.readln("Enter the notes of the chord separated by spaces\n");
-        String[] chordNotes = keyInput.split(" ");
-        String note1 = chordNotes[0];
-        String note2 = chordNotes[1];
-        String note3 = chordNotes[2];
-        String note4 = chordNotes[3];
+    public String bassNote = "";
+    public String key = "";
+    public String note1;
+    public String note2;
+    public String note3;
+    public String note4;
+    public String[] chordNotes = new String[4];
+
+
+    public ChordTextFields() {
+        ChordLogic logic = new ChordLogic();
+        Components.keyQuestion = new JLabel("What key are we in?");
+        Components.keyField = new JTextField(2);
+        Components.bassQuestion = new JLabel("What note is the bass playing?");
+        Components.bassField = new JTextField(2);
+        Components.notesField1 = new JTextField(2);
+        Components.notesField2 = new JTextField(2);
+        Components.notesField3 = new JTextField(2);
+        Components.notesField4 = new JTextField(2);
+        Components.notesQuestion1 = new JLabel("Enter note 1");
+        Components.notesQuestion2 = new JLabel("Enter note 2");
+        Components.notesQuestion3 = new JLabel("Enter note 3");
+        Components.notesQuestion4 = new JLabel("Enter note 4");
+        Components.runButton = new JButton("Give a chord name");
+        Components.resultPanel = new JPanel();
+        Components.ChordAnswer = new JLabel();
+        Components.relativeChordAnswer = new JLabel();
+
+        add(Components.keyQuestion);
+        add(Components.keyField);
+        add(Components.bassQuestion);
+        add(Components.bassField);
+        add(Components.notesQuestion1);
+        add(Components.notesField1);
+        add(Components.notesQuestion2);
+        add(Components.notesField2);
+        add(Components.notesQuestion3);
+        add(Components.notesField3);
+        add(Components.notesQuestion4);
+        add(Components.notesField4);
+        add(Components.runButton);
+        Components.keyField.addActionListener(e -> {
+            key = Components.keyField.getText();
+        });
+        Components.bassField.addActionListener(e -> {
+            bassNote = Components.bassField.getText();
+        });
+        Components.runButton.addActionListener(e -> {
+            key = Components.keyField.getText();
+            bassNote = Components.bassField.getText();
+            note1 = Components.notesField1.getText();
+            chordNotes[0] = note1;
+            note2 = Components.notesField2.getText();
+            chordNotes[1] = note2;
+            note3 = Components.notesField3.getText();
+            chordNotes[2] = note3;
+            note4 = Components.notesField4.getText();
+            chordNotes[3] = note4;
+            Components.ChordAnswer.setText("Potential Chord: " + logic.getChordName(chordNotes, bassNote));
+
+        });
+        Components.resultPanel.add(Components.ChordAnswer);
+        Components.resultPanel.add(Components.relativeChordAnswer);
+        add(Components.resultPanel);
+        Components.notesField1.addActionListener(e -> {
+            note1 = Components.notesField1.getText();
+        });
+        Components.notesField2.addActionListener(e -> {
+            note2 = Components.notesField2.getText();
+        });
+        Components.notesField3.addActionListener(e -> {
+            note3 = Components.notesField3.getText();
+        });
+        Components.notesField4.addActionListener(e -> {
+            note4 = Components.notesField4.getText();
+        });
+    }
+
 
 }

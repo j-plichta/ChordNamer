@@ -1,10 +1,13 @@
-import javax.swing.JFrame;
+import javax.swing.*;
+
 public class Main {
     public static void main(String[] args) {
-            JFrame frame = new JFrame("Click Counter");
-            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Chord Namer");
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             frame.add(new ChordTextFields());
-            frame.pack();
+            frame.setSize(500,400);
             frame.setVisible(true);
+        });
     }
 }
