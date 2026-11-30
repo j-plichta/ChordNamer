@@ -531,12 +531,69 @@ public class ChordLogic {
     //returns the named chord using an array of intervals matching chord qualities
     public String getChordName(String[] chordNotes, String bassNote) {
         String chordName = "";
-        String dom7 = "7";
+        String seven = "7";
+        String minor = "m";
         String slash = "/";
-        int[] intervals = makeIntervalArray(chordNotes, bassNote);
-        if (Arrays.equals(intervals, new int[]{0, 4, 7, 10})) {
-            chordName = bassNote + dom7;
+        String major = "maj";
+        int bassNumber = noteToNumber(bassNote);
+        //tries to put the root as all four chord notes to see if it'll
+        //line up into the given interval pattern. if so, set the chord name
+        //and check if the working root is also the bass note. if not,
+        //it is a slash chord.
+        for (String root : chordNotes) {
+            int[] intervals = makeIntervalArray(chordNotes, root);
+
+            if (Arrays.equals(intervals, new int[]{0, 4, 7, 10})) {
+                chordName = root.toUpperCase(Locale.ROOT) + seven;
+
+                if (noteToNumber(root) != bassNumber) {
+                    chordName += slash + bassNote.toUpperCase(Locale.ROOT);
+                }
+
+            }
+            if (Arrays.equals(intervals, new int[]{0, 3, 7, 10})) {
+                chordName = root.toUpperCase(Locale.ROOT) + minor + seven;
+                if (noteToNumber(root) != bassNumber) {
+                    chordName += slash + bassNote.toUpperCase(Locale.ROOT);
+                }
+            }
+            if (Arrays.equals(intervals, new int[]{0, 4, 7, 11})) {
+                chordName = root.toUpperCase(Locale.ROOT) + major + seven;
+                if (noteToNumber(root) != bassNumber) {
+                    chordName += slash + bassNote.toUpperCase(Locale.ROOT);
+                }
+            }
+            if (Arrays.equals(intervals, new int[]{2, 4, 7, 11})) {
+                chordName = root.toUpperCase(Locale.ROOT) + major + "9";
+                if (noteToNumber(root) != bassNumber) {
+                    chordName += slash + bassNote.toUpperCase(Locale.ROOT);
+                }
+            }
         }
+        int[] intervals = makeIntervalArray(chordNotes, bassNote);
+
         return chordName;
+    }
+    public String bassDegreeToRoman(String bassNote, String key) {
+        return switch (getBassDegree(bassNote, key)) {
+            case 1 -> "I";
+            case 2 -> "bii";
+            case 3 -> "ii";
+            case 4 -> "biii";
+            case 5 -> "iii";
+            case 6 -> "IV";
+            case 7 -> "bV";
+            case 8 -> "V";
+            case 9 -> "bvi";
+            case 10 -> "vi";
+            case 11 -> "bvii°";
+            case 12 -> "vii°";
+            default -> throw new IllegalArgumentException();
+        };
+    }
+    public String getRelativeChordName(String[] chordNotes, String bassNote, String key) {
+        String relativeChordName = "";
+        relativeChordName = bassDegreeToRoman(bassNote, key) + getChordName(chordNotes, bassNote).substring(1);
+        return relativeChordName;
     }
 }

@@ -76,7 +76,14 @@ public class ChordTextFields extends JPanel{
             chordNotes[2] = note3;
             note4 = Components.notesField4.getText();
             chordNotes[3] = note4;
+            if (bassNote.isBlank() || key.isBlank() ||
+                    note1.isBlank() || note2.isBlank() ||
+                    note3.isBlank() || note4.isBlank()) {
+                Components.ChordAnswer.setText("Please Fill Out All Fields");
+                return;
+            }
             Components.ChordAnswer.setText("Potential Chord: " + logic.getChordName(chordNotes, bassNote));
+            Components.relativeChordAnswer.setText("Potential Relative Chord: " + logic.getRelativeChordName(chordNotes, bassNote, key));
 
         });
         Components.resultPanel.add(Components.ChordAnswer);
