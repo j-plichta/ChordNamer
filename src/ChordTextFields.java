@@ -111,7 +111,7 @@ public class ChordTextFields extends JPanel{
         });
 
     }
-    //scheduled feature: play the chord when the user hits run
+    //schedule feature
     private void playChord(String bassNote, String[] chordNotes)
             throws MidiUnavailableException {
         int bassPitch = 48 + logic.noteToNumber(bassNote) - 1;

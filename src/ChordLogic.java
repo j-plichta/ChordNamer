@@ -10,7 +10,7 @@ import java.util.Locale;
  * @version 1.0
  */
 public class ChordLogic {
-    //provides a method to turn notes into numbers to compare to the bass note
+    //provides a helper method to turn notes into numbers to compare to the bass note
     public int noteToNumber(String note) {
         return switch (note.toLowerCase()) {
             case "c" -> 1;
@@ -552,22 +552,15 @@ public class ChordLogic {
             return bassNote.toUpperCase(Locale.ROOT) + "9";
         }
 
-        /** tries to put the root as all four chord notes to see if it'll
-        line up into the given interval pattern. if so, set the chord name
-        and check if the working root is also the bass note. if not,
-        it is a slash chord. */
-
         for (String root : chordNotes) {
 
                 int[] intervals = makeIntervalArray(chordNotes, root);
 
                 if (Arrays.equals(intervals, new int[]{0, 4, 7, 10})) {
                     chordName = root.toUpperCase(Locale.ROOT) + seven;
-
                     if (noteToNumber(root) != bassNumber) {
                         chordName += slash + bassNote.toUpperCase(Locale.ROOT);
                     }
-
                 }
                 if (Arrays.equals(intervals, new int[]{0, 3, 7, 10})) {
                     chordName = root.toUpperCase(Locale.ROOT) + minor + seven;
