@@ -2,11 +2,10 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.JLabel;
 import javax.swing.JButton;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.Arrays;
-import javax.swing.SwingUtilities;
-
+import javax.sound.midi.MidiChannel;
+import javax.sound.midi.MidiSystem;
+import javax.sound.midi.MidiUnavailableException;
+import javax.sound.midi.Synthesizer;
 /**
  * Creates a panel for the user to input the values
  * needed to generate the chord
@@ -26,9 +25,9 @@ public class ChordTextFields extends JPanel{
     public String note4;
     public String[] chordNotes = new String[4];
 
+    private final ChordLogic logic = new ChordLogic();
 
     public ChordTextFields() {
-        ChordLogic logic = new ChordLogic();
         Components.keyQuestion = new JLabel("What key are we in?");
         Components.keyField = new JTextField(2);
         Components.bassQuestion = new JLabel("What note is the bass playing?");
@@ -88,7 +87,12 @@ public class ChordTextFields extends JPanel{
             }
             Components.ChordAnswer.setText("Potential Chord: " + logic.getChordName(chordNotes, bassNote));
             Components.relativeChordAnswer.setText("Relative to the Key: " + logic.getRelativeChordName(chordNotes, bassNote, key));
-
+            //play the sound
+            try {
+                playChord(bassNote, chordNotes);
+            } catch (Exception e1){
+                Components.ChordAnswer.setText("Audio Unavailable");
+            }
         });
         Components.resultPanel.add(Components.ChordAnswer);
         Components.resultPanel.add(Components.relativeChordAnswer);
@@ -105,7 +109,36 @@ public class ChordTextFields extends JPanel{
         Components.notesField4.addActionListener(e -> {
             note4 = Components.notesField4.getText();
         });
+
     }
+    //scheduled feature: play the chord when the user hits run
+    private void playChord(String bassNote, String[] chordNotes)
+            throws MidiUnavailableException {
+        int bassPitch = 48 + logic.noteToNumber(bassNote) - 1;
+        int[] pitches = new int[chordNotes.length];
+
+        for (int i = 0; i < chordNotes.length; i++) {
+            pitches[i] = 60 + logic.noteToNumber(chordNotes[i]) - 1;
+        }
+
+        Synthesizer synth = MidiSystem.getSynthesizer();
+        synth.open();
+
+        MidiChannel channel = synth.getChannels()[0];
+        channel.programChange(2); // selects a cool piano
+        channel.noteOn(bassPitch, 85);
+        for (int pitch : pitches) {
+            channel.noteOn(pitch, 75);
+        }
+
+        javax.swing.Timer stop = new javax.swing.Timer(900, e -> {
+            channel.allNotesOff();
+            synth.close();
+        });
+        stop.setRepeats(false);
+        stop.start();
+    }
+
 
 
 }
